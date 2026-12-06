@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Money Mitra - Banking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#eef2ff;margin:0;padding:20px}
+.card{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input{width:95%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+button{width:100%;padding:12px;background:#4f46e5;color:white;border:none;border-radius:8px;font-size:16px;margin-top:10px}
+.balance{background:#4f46e5;color:white;padding:20px;border-radius:12px;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card" id="loginBox">
+<h1 style="color:#4f46e5;text-align:center">💰 Money Mitra</h1>
+<p style="text-align:center">College Banking Project</p>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+<div class="card hidden" id="dashBox">
+<h1>Money Mitra</h1>
+<p>Welcome, <b id="showName"></b></p>
+<div class="balance"><p>Available Balance</p><h2 id="bal">₹ 50,000</h2><p>Acc No: 1234 5678 9012</p></div>
+<h3>Money Transfer</h3>
+<input id="toName" placeholder="Evariki pampali? Peru">
+<input id="amount" type="number" placeholder="Amount">
+<button onclick="transfer()">Send Money</button>
+<div id="list" style="margin-top:15px"><p>History: Inka levu</p></div>
+<button onclick="logout()" style="background:#ef4444">Logout</button>
+</div>
+<script>
+let balance=50000;
+function login(){let u=document.getElementById("user").value;if(u==""){alert("Username pettu");return;}document.getElementById("showName").innerText=u;document.getElementById("loginBox").classList.add("hidden");document.getElementById("dashBox").classList.remove("hidden");}
+function transfer(){let to=document.getElementById("toName").value;let amt=parseInt(document.getElementById("amount").value);if(to==""||!amt){alert("Peru & Amount pettu");return;}if(amt>balance){alert("Balance saripodu!");return;}balance=balance-amt;document.getElementById("bal").innerText="₹ "+balance.toLocaleString("en-IN");document.getElementById("list").innerHTML+="<p>✅ ₹"+amt+" -> "+to+"</p>";alert("Success!");}
+function logout(){location.reload();}
+</script>
+</body>
+</html>
